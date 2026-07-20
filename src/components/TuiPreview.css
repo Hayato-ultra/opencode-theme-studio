@@ -1,0 +1,481 @@
+.tui-preview {
+  position: relative;
+  background: var(--mock-bg);
+  border: 1px solid var(--mock-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 500px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Title Bar */
+.tui-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--mock-panel);
+  border-bottom: 1px solid var(--mock-border-subtle);
+  user-select: none;
+}
+
+.tui-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.tui-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.tui-dot-red { background: #ff5f56; }
+.tui-dot-yellow { background: #ffbd2e; }
+.tui-dot-green { background: #27c93f; }
+
+.tui-titlebar-text {
+  color: var(--mock-text-muted);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* Body layout */
+.tui-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.tui-conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--mock-bg);
+}
+
+/* Messages */
+.tui-msg {
+  max-width: 95%;
+}
+
+.tui-msg-author {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mock-text);
+}
+
+.tui-msg-author-primary {
+  color: var(--mock-primary);
+}
+
+.tui-msg-content {
+  color: var(--mock-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tui-msg-content p {
+  margin: 4px 0;
+}
+
+.tui-link {
+  color: var(--mock-markdown-link-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tui-link:hover {
+  text-decoration: underline;
+}
+
+/* Markdown */
+.tui-markdown {
+  margin-top: 8px;
+}
+
+.tui-md-hr {
+  display: block;
+  color: var(--mock-text-muted);
+  margin: 8px 0;
+  opacity: 0.4;
+}
+
+.tui-md-strong {
+  color: var(--mock-markdown-strong);
+  font-weight: 700;
+}
+
+.tui-md-li {
+  color: var(--mock-markdown-list-item);
+  margin-right: 6px;
+}
+
+.tui-markdown ul {
+  list-style: none;
+  padding-left: 12px;
+  margin: 4px 0;
+}
+
+.tui-markdown li {
+  margin: 2px 0;
+}
+
+/* Tool Call */
+.tui-tool-call {
+  background: var(--mock-panel);
+  border: 1px solid var(--mock-border-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tui-tool-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--mock-element);
+  font-size: 12px;
+}
+
+.tui-tool-icon {
+  color: var(--mock-text-muted);
+  font-size: 14px;
+}
+
+.tui-tool-name {
+  color: var(--mock-text);
+  font-weight: 600;
+}
+
+.tui-tool-status {
+  margin-left: auto;
+  color: var(--mock-success);
+  font-size: 11px;
+}
+
+/* Diff */
+.tui-diff {
+  border: 1px solid var(--mock-border-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tui-diff-header {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--mock-text-muted);
+  background: var(--mock-element);
+}
+
+.tui-diff-content {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mock-text);
+  background: var(--mock-bg);
+  overflow-x: auto;
+}
+
+.tui-diff-line-num {
+  color: var(--mock-text-muted);
+}
+
+.tui-diff-context {
+  color: var(--mock-text);
+}
+
+.tui-diff-added {
+  color: var(--mock-diff-added);
+  background: var(--mock-diff-added-bg);
+  display: inline-block;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.tui-diff-removed {
+  color: var(--mock-diff-removed);
+  background: var(--mock-diff-removed-bg);
+  display: inline-block;
+  width: 100%;
+  padding: 0 2px;
+}
+
+/* Code Block */
+.tui-code-block {
+  border: 1px solid var(--mock-border-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tui-code-header {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--mock-text-muted);
+  background: var(--mock-element);
+  border-bottom: 1px solid var(--mock-border-subtle);
+}
+
+.tui-code-content {
+  margin: 0;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mock-text);
+  background: var(--mock-bg);
+  overflow-x: auto;
+}
+
+.tui-code-keyword {
+  color: var(--mock-syntax-keyword);
+}
+
+.tui-code-function {
+  color: var(--mock-syntax-function);
+}
+
+.tui-code-string {
+  color: var(--mock-syntax-string);
+}
+
+.tui-code-number {
+  color: var(--mock-syntax-number);
+}
+
+.tui-code-comment {
+  color: var(--mock-syntax-comment);
+}
+
+.tui-code-variable {
+  color: var(--mock-syntax-variable);
+}
+
+.tui-code-operator {
+  color: var(--mock-syntax-operator);
+}
+
+.tui-code-type {
+  color: var(--mock-syntax-type);
+}
+
+.tui-code-punctuation {
+  color: var(--mock-syntax-punctuation);
+}
+
+/* Sidebar */
+.tui-sidebar-sep {
+  width: 1px;
+  min-height: 100%;
+  background: var(--mock-border);
+}
+
+.tui-sidebar {
+  width: 180px;
+  min-width: 180px;
+  padding: 12px 10px;
+  background: var(--mock-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.tui-ascii-art {
+  background: var(--mock-element);
+  border: 1px solid var(--mock-border-subtle);
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.tui-ascii-art-content {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--mock-primary);
+  text-align: center;
+}
+
+.tui-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tui-sidebar-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--mock-text-muted);
+}
+
+.tui-sidebar-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mock-text);
+}
+
+.tui-sidebar-primary {
+  color: var(--mock-primary);
+}
+
+.tui-sidebar-warning {
+  color: var(--mock-warning);
+  font-weight: 600;
+}
+
+.tui-sidebar-success {
+  color: var(--mock-success);
+  font-weight: 600;
+}
+
+.tui-sidebar-muted {
+  color: var(--mock-text-muted);
+}
+
+/* Input Area */
+.tui-input-area {
+  padding: 0 10px 6px;
+  background: var(--mock-bg);
+}
+
+.tui-input-border-top {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.tui-input-corner {
+  color: var(--mock-text-muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.tui-input-border-line {
+  flex: 1;
+  height: 0;
+  border-top: 1px solid var(--mock-border);
+}
+
+.tui-input-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--mock-element);
+  border-radius: 0 0 6px 6px;
+}
+
+.tui-input-prompt {
+  color: var(--mock-primary);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.tui-input-field {
+  flex: 1;
+  color: var(--mock-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  border: none;
+  background: transparent;
+  cursor: text;
+  min-height: 20px;
+}
+
+.tui-input-placeholder {
+  color: var(--mock-text-muted);
+  opacity: 0.5;
+}
+
+.tui-input-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 15px;
+  background: var(--mock-primary);
+  margin-left: 1px;
+  vertical-align: text-bottom;
+}
+
+.tui-input-cursor.blink {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  50% { opacity: 0; }
+}
+
+.tui-model-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--mock-panel);
+  border: 1px solid var(--mock-border-subtle);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tui-model-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mock-primary);
+}
+
+.tui-model-name {
+  color: var(--mock-text-muted);
+  font-weight: 600;
+}
+
+.tui-model-divider {
+  color: var(--mock-text-muted);
+  margin: 0 2px;
+}
+
+.tui-model-full {
+  color: var(--mock-text);
+}
+
+/* Status bar */
+.tui-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--mock-panel);
+  border-top: 1px solid var(--mock-border-subtle);
+  font-size: 11px;
+}
+
+.tui-status-item {
+  color: var(--mock-text-muted);
+}
+
+.tui-status-primary {
+  color: var(--mock-primary);
+}
+
+.tui-status-spacer {
+  flex: 1;
+}
+
+.tui-status-divider {
+  color: var(--mock-border);
+  opacity: 0.4;
+}
